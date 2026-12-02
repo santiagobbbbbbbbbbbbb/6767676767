@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TuLOGO | Portal de Diseño Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       1. VARIABLES DE COLOR Y RESET GENERAL
+       Paleta solicitada: #14213d (Azul oscuro) y #fca311 (Naranja acento)
+    ===================================================================== */
+    :root {
+      --primary-dark: #14213d;
+      --accent-gold: #fca311;
+      --light-bg: #f8f9fa;
+      --white: #ffffff;
+      --text-muted: #6c757d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+      scroll-padding-top: 80px; /* Compensa la altura del menú fijo */
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--primary-dark);
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       2. MENÚ SUPERIOR FIJO (HEADER Y NAVEGACIÓN)
+    ===================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(20, 33, 61, 0.96); /* #14213d con ligera transparencia */
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 6%;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo {
+      font-size: 1.65rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo strong {
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .logo span {
+      font-weight: 400;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-gold);
+    }
+
+    .btn-nav {
+      background-color: var(--accent-gold);
+      color: var(--primary-dark) !important;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background-color: #e08e0b;
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       3. SECCIÓN INICIO (HERO CON ILUSTRACIÓN VECTORIAL INTEGRADA)
+    ===================================================================== */
+    #inicio {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    .bg-artwork {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 580px;
+      margin-left: 8%;
+      padding: 40px 0;
+    }
+
+    .subtitle {
+      color: var(--accent-gold);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      color: var(--primary-dark);
+      font-size: 4.2rem;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .description {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      margin-bottom: 32px;
+      max-width: 460px;
+    }
+
+    .options-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 245px;
+      min-height: 88px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(20, 33, 61, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .option-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(20, 33, 61, 0.24);
+    }
+
+    .card-accent {
+      background-color: var(--accent-gold);
+      color: var(--primary-dark);
+    }
+
+    .card-navy {
+      background-color: var(--primary-dark);
+      color: var(--white);
+    }
+
+    .option-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       4. ESTILOS GENERALES PARA SECCIONES DEL PORTAL
+    ===================================================================== */
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-alt {
+      background-color: var(--light-bg);
+    }
+
+    .section-dark {
+      background-color: var(--primary-dark);
+      color: var(--white);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 55px auto;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .section-dark .section-desc {
+      color: #cbd5e1;
+    }
+
+    /* =====================================================================
+       5. SECCIÓN NOSOTROS
+    ===================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .stat-box {
+      background: var(--white);
+      padding: 28px 20px;
+      border-radius: 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent-gold);
+      box-shadow: 0 8px 24px rgba(20, 33, 61, 0.06);
+    }
+
+    .stat-box h4 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat-box span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       6. SECCIÓN SERVICIOS
+    ===================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 34px 28px;
+      border-radius: 18px;
+      border: 1px solid #e9ecef;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-gold);
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      background-color: var(--primary-dark);
+      color: var(--accent-gold);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* =====================================================================
+       7. SECCIÓN PORTAFOLIO (3 MINIATURAS DE VIDEOS SIN IMÁGENES EXTERNAS)
+    ===================================================================== */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .video-card {
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(20, 33, 61, 0.08);
+      transition: transform 0.25s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Miniatura creada con CSS y SVG puro */
+    .video-thumbnail {
+      position: relative;
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #243b6b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .video-thumbnail::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(252, 163, 17, 0.12);
+      border-radius: 50%;
+      top: -40px;
+      right: -40px;
+    }
+
+    .play-btn {
+      width: 62px;
+      height: 62px;
+      background-color: var(--accent-gold);
+      color: var(--primary-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 10px rgba(252, 163, 17, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .video-card:hover .play-btn {
+      transform: scale(1.1);
+    }
+
+    .video-duration {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--white);
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .video-info {
+      padding: 22px;
+    }
+
+    .video-info span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+    }
+
+    .video-info h3 {
+      font-size: 1.12rem;
+      margin: 6px 0 8px 0;
+    }
+
+    .video-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* =====================================================================
+       8. SECCIÓN PAQUETES (3 PLANES + PAQUETE PROMOCIONAL DE VENTA CRUZADA)
+    ===================================================================== */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .package-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 38px 30px;
+      border: 2px solid #e9ecef;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Paquete promocional destacado (Venta Cruzada) */
+    .package-featured {
+      background: var(--primary-dark);
+      color: var(--white);
+      border: 3px solid var(--accent-gold);
+      transform: scale(1.03);
+      box-shadow: 0 18px 40px rgba(20, 33, 61, 0.22);
+    }
+
+    .badge-promo {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--accent-gold);
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 16px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .package-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .package-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .package-price small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .package-featured .package-price small {
+      color: #cbd5e1;
+    }
+
+    .cross-sell-note {
+      background: rgba(252, 163, 17, 0.15);
+      border-left: 3px solid var(--accent-gold);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+      margin: 14px 0;
+      color: #ffd180;
+    }
+
+    .package-features {
+      list-style: none;
+      margin: 20px 0 28px 0;
+    }
+
+    .package-features li {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-icon {
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    .btn-package {
+      display: block;
+      text-align: center;
+      padding: 13px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background-color: var(--primary-dark);
+      color: var(--white);
+      transition: opacity 0.2s ease;
+    }
+
+    .package-featured .btn-package {
+      background-color: var(--accent-gold);
+      color: var(--primary-dark);
+    }
+
+    .btn-package:hover {
+      opacity: 0.9;
+    }
+
+    /* =====================================================================
+       9. SECCIÓN CLIENTES (FIDELIZACIÓN: SEGUIMIENTO, DESCUENTO Y TESTIMONIO)
+    ===================================================================== */
+    .loyalty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+    }
+
+    .loyalty-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 32px 26px;
+      border-radius: 18px;
+    }
+
+    .loyalty-card h3 {
+      color: var(--accent-gold);
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .loyalty-card p {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+
+    .discount-pill {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--accent-gold);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .testimonial-box {
+      border-left: 4px solid var(--accent-gold);
+      background: rgba(252, 163, 17, 0.08);
+    }
+
+    .testimonial-author {
+      margin-top: 16px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-size: 0.88rem;
+    }
+
+    /* =====================================================================
+       10. SECCIÓN CONTACTO Y PIE DE PÁGINA
+    ===================================================================== */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 45px;
+      background: var(--white);
+      padding: 45px;
+      border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(20, 33, 61, 0.08);
+    }
+
+    .contact-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid #dee2e6;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .btn-submit {
+      background-color: var(--primary-dark);
+      color: var(--white);
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-gold);
+      color: var(--primary-dark);
+    }
+
+    footer {
+      background-color: #0d1629;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 26px 6%;
+      font-size: 0.86rem;
+    }
+
+    footer strong {
+      color: var(--accent-gold);
+    }
+
+    /* =====================================================================
+       11. DISEÑO RESPONSIVO (TABLETS Y MÓVILES)
+    ===================================================================== */
+    @media (max-width: 1024px) {
+      .hero-content {
+        background: rgba(255, 255, 255, 0.92);
+        padding: 28px;
+        border-radius: 18px;
+        margin: 30px 6%;
+      }
+      .title {
+        font-size: 3rem;
+      }
+      .about-grid,
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      .package-featured {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 4%;
+      }
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+      nav a {
+        font-size: 0.8rem;
+      }
+      #inicio {
+        padding-top: 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       MENÚ SUPERIOR FIJO CON ENLACES INTERNOS
+  ====================================================================== -->
+  <header>
+    <a href="#inicio" class="logo"><strong>Tu</strong><span>LOGO</span></a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#contacto" class="btn-nav">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       SECCIÓN 1: INICIO (CON ILUSTRACIÓN SVG ORIGINAL EN #14213d Y #fca311)
+  ====================================================================== -->
+  <section id="inicio">
+    <svg class="bg-artwork" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hairWaveGrad" x1="0%" y1="0%" x2="100%" y2="35%">
+          <stop offset="0%" stop-color="#1d315c" />
+          <stop offset="60%" stop-color="#14213d" />
+          <stop offset="100%" stop-color="#0b1324" />
+        </linearGradient>
+        <linearGradient id="waveLight1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fca311" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#14213d" stop-opacity="0.18" />
+        </linearGradient>
+        <linearGradient id="waveLight2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fca311" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#14213d" stop-opacity="0.10" />
+        </linearGradient>
+        <radialGradient id="planetGrad" cx="30%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fca311" />
+          <stop offset="65%" stop-color="#1d3566" />
+          <stop offset="100%" stop-color="#0b1324" />
+        </radialGradient>
+        <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fca311" />
+          <stop offset="100%" stop-color="#d48206" />
+        </linearGradient>
+        <linearGradient id="deskGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f4ecea" />
+          <stop offset="100%" stop-color="#e5d7d5" />
+        </linearGradient>
+      </defs>
+
+      <!-- Fondo lateral derecho -->
+      <rect x="1150" y="0" width="290" height="900" fill="#14213d" />
+
+      <!-- Ondas decorativas -->
+      <path d="M 0,145 C 130,310 380,260 620,380 C 860,500 1070,465 1190,340 L 1190,0 L 0,0 Z" fill="url(#waveLight2)" />
+      <path d="M 0,95 C 165,245 420,190 660,310 C 900,430 1100,395 1230,260 L 1230,0 L 0,0 Z" fill="url(#waveLight1)" />
+
+      <!-- Planeta y estrellas -->
+      <circle cx="1325" cy="145" r="56" fill="url(#planetGrad)" />
+      <g fill="#fca311">
+        <path d="M1355,42 L1357,50 L1365,52 L1357,54 L1355,62 L1353,54 L1345,52 L1353,50 Z" />
+        <path d="M1385,260 L1386.5,265 L1391,266.5 L1386.5,268 L1385,273 L1383.5,268 L1379,266.5 L1383.5,265 Z" />
+        <circle cx="1402" cy="115" r="2.5" />
+      </g>
+
+      <!-- Escritorio -->
+      <path d="M 730,900 C 780,730 980,650 1240,660 L 1440,660 L 1440,900 Z" fill="url(#deskGrad)" />
+
+      <!-- Planta -->
+      <g transform="translate(822, 665)">
+        <path d="M22,65 C10,45 5,20 22,0 C38,20 34,45 22,65 Z" fill="#fca311" />
+        <path d="M22,65 C2,55 -5,38 5,22 C18,32 22,50 22,65 Z" fill="#e59824" />
+        <path d="M22,65 C42,55 49,38 39,22 C26,32 22,50 22,65 Z" fill="#f7c85c" />
+        <path d="M5,64 H39 L34,102 H10 Z" fill="#14213d" />
+        <rect x="3" y="60" width="38" height="7" rx="3" fill="#233763" />
+      </g>
+
+      <!-- Taza -->
+      <g transform="translate(1100, 700)">
+        <path d="M48,10 H58 C65,10 65,28 58,28 H48" stroke="#14213d" stroke-width="5" fill="none" />
+        <path d="M0,6 H50 L45,42 C44,48 6,48 5,42 Z" fill="#14213d" />
+        <ellipse cx="25" cy="6" rx="25" ry="5" fill="#fca311" />
+      </g>
+
+      <!-- Monitor y teclado -->
+      <g transform="translate(882, 635)">
+        <path d="M72,95 L88,95 L96,125 L64,125 Z" fill="#46576e" />
+        <ellipse cx="80" cy="126" rx="28" ry="5" fill="#14213d" />
+        <rect x="0" y="0" width="145" height="96" rx="8" fill="#14213d" transform="skewY(8)" />
+        <rect x="6" y="6" width="133" height="80" rx="4" fill="#1e3159" transform="skewY(8)" />
+        <polygon points="95,132 185,112 212,126 122,148" fill="#14213d" />
+        <ellipse cx="205" cy="142" rx="14" ry="8" fill="#fca311" transform="rotate(-15 205 142)" />
+      </g>
+
+      <!-- Personaje ilustrado -->
+      <g>
+        <path d="M 1245,565 L 1282,565 L 1290,615 L 1240,610 Z" fill="#f7b9b0" />
+        <path d="M 1224,502 C 1204,526 1205,562 1228,572 C 1252,582 1280,564 1284,534 C 1287,504 1254,480 1224,502 Z" fill="#fbc7bf" />
+        <path d="M 0,0 L 1245,0 C 1345,75 1350,210 1285,320 C 1240,395 1365,455 1375,555 C 1382,625 1345,670 1290,670 L 1278,568 C 1272,562 1265,556 1265,546 C 1275,546 1280,536 1274,528 C 1268,520 1256,522 1250,530 C 1242,516 1228,508 1216,506 C 1215,482 1175,455 1165,415 C 1152,360 1185,315 1175,285 C 1045,355 895,395 685,290 C 460,175 210,200 0,38 Z" fill="url(#hairWaveGrad)" />
+        <path d="M 1235,595 C 1285,585 1365,615 1410,690 L 1440,900 L 1220,900 L 1205,740 Z" fill="url(#shirtGrad)" />
+        <path d="M 1245,620 C 1200,660 1150,715 1065,748 L 1072,775 C 1165,755 1225,710 1265,665 Z" fill="#e08e0b" />
+        <path d="M 1068,748 C 1040,750 1018,758 1005,770 C 1018,778 1045,776 1072,773 Z" fill="#fbc7bf" />
+        <path d="M 1315,645 C 1285,710 1225,755 1130,762 L 1132,792 C 1245,795 1325,745 1365,675 Z" fill="#c97d06" />
+        <path d="M 1132,762 C 1105,762 1085,768 1074,780 C 1088,788 1110,790 1134,790 Z" fill="#fbc7bf" />
+      </g>
+    </svg>
+
+    <!-- Contenido principal de bienvenida -->
+    <div class="hero-content">
+      <p class="subtitle">Soluciones Digitales</p>
+      <h1 class="title">DISEÑO<br>WEB</h1>
+      <p class="description">
+        Creamos sitios web modernos, atractivos y a la medida para impulsar tu negocio. Conecta mejor con tus clientes, haz crecer tu marca y destaca en internet desde el primer clic.
+      </p>
+
+      <!-- Accesos directos a estrategias comerciales -->
+      <div class="options-grid">
+        <a href="#clientes" class="option-card card-accent">
+          <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+          <span>Fidelización de<br>clientes</span>
+        </a>
+
+        <a href="#paquetes" class="option-card card-navy">
+          <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="7 7 17 7 17 17"/>
+          </svg>
+          <span>Ventas cruzadas</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 2: NOSOTROS (IDENTIDAD Y EXPERIENCIA DE LA AGENCIA)
+  ====================================================================== -->
+  <section id="nosotros" class="section-alt">
+    <div class="section-header">
+      <span class="section-tag">Sobre Nosotros</span>
+      <h2 class="section-title">Impulsamos marcas en el mundo digital</h2>
+      <p class="section-desc">Combinamos estrategia comercial, diseño UX/UI y desarrollo web de alto rendimiento para convertir visitantes en clientes reales.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Tu socio estratégico en diseño y desarrollo web</h3>
+        <p>En <strong>TuLOGO</strong> entendemos que una página web no es solo estética: es tu principal herramienta de ventas las 24 horas del día.</p>
+        <p>Trabajamos de la mano con emprendedores y empresas en México para construir plataformas rápidas, seguras y enfocadas en resultados medibles.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <h4>+120</h4>
+          <span>Sitios publicados</span>
+        </div>
+        <div class="stat-box">
+          <h4>98%</h4>
+          <span>Clientes satisfechos</span>
+        </div>
+        <div class="stat-box">
+          <h4>24/7</h4>
+          <span>Soporte continuo</span>
+        </div>
+        <div class="stat-box">
+          <h4>+5</h4>
+          <span>Años de experiencia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 3: SERVICIOS (SOLUCIONES DIGITALES PRINCIPALES)
+  ====================================================================== -->
+  <section id="servicios">
+    <div class="section-header">
+      <span class="section-tag">Nuestros Servicios</span>
+      <h2 class="section-title">Todo lo que tu negocio necesita</h2>
+      <p class="section-desc">Soluciones integrales diseñadas para posicionar tu marca y optimizar cada etapa de tu embudo comercial.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Diseño Web a la Medida</h3>
+        <p>Interfaces modernas, responsivas y adaptadas 100% a celulares, tabletas y computadoras de escritorio.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <h3>Tiendas en Línea (E-Commerce)</h3>
+        <p>Catálogos autoadministrables con pasarelas de pago seguras, gestión de inventario y envíos automatizados.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Posicionamiento SEO y Velocidad</h3>
+        <p>Optimización técnica para aparecer en los primeros resultados de búsqueda y cargar en menos de 2 segundos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 4: PORTAFOLIO (3 MINIATURAS DE VIDEOS SIN IMÁGENES EXTERNAS)
+  ====================================================================== -->
+  <section id="portafolio" class="section-alt">
+    <div class="section-header">
+      <span class="section-tag">Portafolio en Video</span>
+      <h2 class="section-title">Proyectos en acción</h2>
+      <p class="section-desc">Explora demostraciones en video de nuestros casos de éxito más recientes.</p>
+    </div>
+
+    <div class="portfolio-grid">
+      <!-- Miniatura de video 1 -->
+      <article class="video-card">
+        <div class="video-thumbnail" onclick="alert('Reproduciendo demo: Rediseño Corporativo Finanzas MX')">
+          <div class="play-btn">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span class="video-duration">01:45</span>
+        </div>
+        <div class="video-info">
+          <span>Sitio Corporativo</span>
+          <h3>Finanzas & Consultoría MX</h3>
+          <p>Recorrido visual por un portal financiero con calculadora interactiva y captura de prospectos.</p>
+        </div>
+      </article>
+
+      <!-- Miniatura de video 2 -->
+      <article class="video-card">
+        <div class="video-thumbnail" onclick="alert('Reproduciendo demo: Tienda Online Moda Urbana')">
+          <div class="play-btn">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span class="video-duration">02:10</span>
+        </div>
+        <div class="video-info">
+          <span>E-Commerce</span>
+          <h3>Boutique Moda Urbana</h3>
+          <p>Demostración de flujo de compra en 3 pasos, carrito inteligente y recomendaciones cruzadas.</p>
+        </div>
+      </article>
+
+      <!-- Miniatura de video 3 -->
+      <article class="video-card">
+        <div class="video-thumbnail" onclick="alert('Reproduciendo demo: Landing Page Clínica Dental')">
+          <div class="play-btn">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span class="video-duration">01:20</span>
+        </div>
+        <div class="video-info">
+          <span>Landing Page</span>
+          <h3>Clínica Dental Sonrisa</h3>
+          <p>Sistema de agendamiento rápido integrado con WhatsApp y seguimiento automatizado de citas.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 5: PAQUETES (3 PAQUETES + PROMOCIONAL DE VENTA CRUZADA)
+  ====================================================================== -->
+  <section id="paquetes">
+    <div class="section-header">
+      <span class="section-tag">Planes y Precios</span>
+      <h2 class="section-title">Elige el paquete ideal para crecer</h2>
+      <p class="section-desc">Precios transparentes y escalables. Aprovecha nuestro paquete promocional con servicios complementarios incluidos.</p>
+    </div>
+
+    <div class="packages-grid">
+      <!-- Paquete 1: Básico -->
+      <div class="package-card">
+        <div>
+          <h3 class="package-name">Plan Emprendedor</h3>
+          <div class="package-price">$4,500 <small>MXN</small></div>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Ideal para presencia digital rápida y profesional.</p>
+          <ul class="package-features">
+            <li><span class="check-icon">✓</span> Sitio One-Page responsivo</li>
+            <li><span class="check-icon">✓</span> Formulario de contacto directo</li>
+            <li><span class="check-icon">✓</span> Certificado de seguridad SSL</li>
+            <li><span class="check-icon">✓</span> Entrega en 5 días hábiles</li>
+          </ul>
+        </div>
+        <a href="#contacto" class="btn-package">Solicitar Plan</a>
+      </div>
+
+      <!-- Paquete 2: Promocional Destacado (VENTA CRUZADA) -->
+      <div class="package-card package-featured">
+        <span class="badge-promo">★ Oferta Venta Cruzada</span>
+        <div>
+          <h3 class="package-name">Combo Crecimiento Total</h3>
+          <div class="package-price">$7,900 <small>MXN</small></div>
+          <div class="cross-sell-note">
+            <strong>¡Venta Cruzada incluida!</strong> Al contratar tu sitio web, obtienes diseño de identidad visual + campaña inicial de email marketing sin costo extra.
+          </div>
+          <ul class="package-features">
+            <li><span class="check-icon">✓</span> Sitio Web completo (hasta 6 secciones)</li>
+            <li><span class="check-icon">✓</span> <strong>Bonus:</strong> Rediseño de logotipo y paleta</li>
+            <li><span class="check-icon">✓</span> <strong>Bonus:</strong> Configuración de SEO local</li>
+            <li><span class="check-icon">✓</span> Integración con WhatsApp y CRM</li>
+          </ul>
+        </div>
+        <a href="#contacto" class="btn-package">Aprovechar Promoción</a>
+      </div>
+
+      <!-- Paquete 3: Corporativo -->
+      <div class="package-card">
+        <div>
+          <h3 class="package-name">Plan Empresarial Pro</h3>
+          <div class="package-price">$12,500 <small>MXN</small></div>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Para marcas que buscan vender en línea a gran escala.</p>
+          <ul class="package-features">
+            <li><span class="check-icon">✓</span> Tienda en línea (hasta 50 productos)</li>
+            <li><span class="check-icon">✓</span> Pasarelas de pago con tarjeta</li>
+            <li><span class="check-icon">✓</span> Panel autoadministrable</li>
+            <li><span class="check-icon">✓</span> Capacitación personalizada</li>
+          </ul>
+        </div>
+        <a href="#contacto" class="btn-package">Solicitar Plan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 6: CLIENTES (FIDELIZACIÓN: SEGUIMIENTO, DESCUENTO Y TESTIMONIO)
+  ====================================================================== -->
+  <section id="clientes" class="section-dark">
+    <div class="section-header">
+      <span class="section-tag">Programa de Fidelización</span>
+      <h2 class="section-title">Crecemos contigo a largo plazo</h2>
+      <p class="section-desc">No te dejamos solo tras publicar tu página; acompañamos la evolución constante de tu negocio.</p>
+    </div>
+
+    <div class="loyalty-grid">
+      <!-- Pilar 1: Seguimiento comercial -->
+      <div class="loyalty-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Seguimiento Comercial
+        </h3>
+        <p>Realizamos auditorías trimestrales de rendimiento, métricas de visitas y mejoras de conversión para asegurar que tu portal siga generando oportunidades de negocio.</p>
+      </div>
+
+      <!-- Pilar 2: Descuento por cliente frecuente -->
+      <div class="loyalty-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Beneficio Cliente Frecuente
+        </h3>
+        <p>Al renovar tu mantenimiento anual o contratar nuevas secciones, landings o actualizaciones, accedes automáticamente a tarifas preferenciales.</p>
+        <span class="discount-pill">20% DTO. EN TU SEGUNDO PROYECTO</span>
+      </div>
+
+      <!-- Pilar 3: Testimonio -->
+      <div class="loyalty-card testimonial-box">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Testimonio Real
+        </h3>
+        <p>"Gracias al seguimiento trimestral y al paquete promocional, duplicamos nuestras cotizaciones en 3 meses. Su atención postventa marca toda la diferencia."</p>
+        <div class="testimonial-author">— Mariana López, Directora en Grupo Comercial Norte</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 7: CONTACTO
+  ====================================================================== -->
+  <section id="contacto" class="section-alt">
+    <div class="section-header">
+      <span class="section-tag">Contáctanos</span>
+      <h2 class="section-title">Inicia tu proyecto hoy mismo</h2>
+      <p class="section-desc">Cuéntanos qué necesitas y recibe una propuesta personalizada en menos de 24 horas.</p>
+    </div>
+
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Hablemos de tu próximo sitio web</h3>
+        <p>Estamos listos para resolver tus dudas sobre paquetes, tiempos de entrega o beneficios para clientes frecuentes.</p>
+        <div class="contact-item">
+          <span style="color: var(--accent-gold);">●</span> contacto@tulogo.com.mx
+        </div>
+        <div class="contact-item">
+          <span style="color: var(--accent-gold);">●</span> +52 (55) 1234-5678
+        </div>
+        <div class="contact-item">
+          <span style="
